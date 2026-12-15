@@ -1,13 +1,12 @@
 # johnbakhmat.dev
 
-A boring personal website inspired by the [Vesper Theme](https://github.com/raunofreiberg/vesper) made using [Astro](https://astro.build) and a sprinkle of [React](https://reactjs.org).
+A boring personal website inspired by the [Vesper Theme](https://github.com/raunofreiberg/vesper) made using [Astro](https://astro.build) with a sprinkle of Vue and Svelte.
 
 ### Stack
 
 - [Astro](https://astro.build)
 - [UnoCSS](https://github.com/unocss/unocss)
-- [Vercel](https://vercel.com)
-- [cron-job.org](https://cron-job.org)
+- [GitHub Pages](https://pages.github.com) (static, rebuilt daily via GitHub Actions)
 
 ### Running Locally
 
@@ -16,10 +15,14 @@ This application requires Node.js to run.
 ```sh
 git clone https://github.com/johnbakhmat/johnbakhmat.dev.git
 cd johnbakhmat.dev
-npm i -g pnpm
+corepack enable
 pnpm i
 pnpm dev
 ```
+
+### Projects section
+
+Pinned repos are fetched at build time. Set `GITHUB_TOKEN` to use your real GitHub pins; without it the build falls back to top public repos by stars.
 
 ### Cloning / Forking
 

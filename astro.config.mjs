@@ -1,39 +1,28 @@
 import mdx from "@astrojs/mdx";
-import node from "@astrojs/node";
 import sitemap from "@astrojs/sitemap";
+import svelte from "@astrojs/svelte";
+import vue from "@astrojs/vue";
 import { defineConfig } from "astro/config";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import { loadTheme } from "shiki-themes";
 import unocss from "unocss/astro";
-import vue from "@astrojs/vue";
-
-import compress from "astro-compress";
-
-import svelte from "@astrojs/svelte";
+import vesper from "./vesper-theme.json" with { type: "json" };
 
 // https://astro.build/config
 export default defineConfig({
-    site: "https://johnbakhmat.dev",
-    output: "server",
-    adapter: node({
-        mode: "standalone",
-    }),
-    integrations: [unocss(), mdx(), sitemap(), vue(), compress(), svelte()],
-    markdown: {
-        extendDefaultPlugins: true,
-        rehypePlugins: [rehypeAutolinkHeadings],
-        shikiConfig: {
-            theme: loadTheme("./vesper-theme.json"),
-        },
+  site: "https://johnbakhmat.dev",
+  output: "static",
+  integrations: [unocss(), mdx(), sitemap(), vue(), svelte()],
+  markdown: {
+    rehypePlugins: [rehypeAutolinkHeadings],
+    shikiConfig: {
+      theme: vesper,
     },
-    prefetch: {
-        prefetchAll: true,
-        defaultStrategy: "viewport",
-    },
-    clientPrerender: true,
-    actions: true,
-    redirects: {
-        "/tools": "/uses",
-        "/blog/[...slug]": "/articles/[...slug]",
-    },
+  },
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: "viewport",
+  },
+  redirects: {
+    "/tools": "/uses",
+  },
 });

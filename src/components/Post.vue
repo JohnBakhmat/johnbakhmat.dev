@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { defineProps } from "vue";
-import type { CollectionEntry } from "astro:content";
-const { post } = defineProps<{ post: CollectionEntry<"blog"> }>();
+import type { PostSummary } from "./blog-types";
+const { post } = defineProps<{ post: PostSummary }>();
 
 const dateString = new Date(post.data.pubDate).toLocaleDateString("en-us", {
   year: "numeric",
@@ -12,8 +11,8 @@ const dateString = new Date(post.data.pubDate).toLocaleDateString("en-us", {
 
 <template>
   <a
-    :href="`/blog/${post.slug}`"
-    rel="prefetch"
+    :href="`/blog/${post.id}`"
+    data-astro-prefetch
     class="flex flex-col gap-y-3 hover:no-underline hover:bg-neutral-800 p-4 transition-colors rounded-xl"
   >
     <h3 class="text-themeAccent text-xl md:text-2xl font-extrabold">

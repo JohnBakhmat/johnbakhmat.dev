@@ -5,12 +5,11 @@ import Footer from "../../components/Footer.astro";
 import BlogView from "../../components/BlogView.vue";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
 import { getCollection } from "astro:content";
-import { addReadTimes } from "../../utils/read-time";
-const posts = (
-  await getCollection("blog", ({ data }) => {
-    return import.meta.env.PROD ? data.draft !== true : true;
-  })
-).map(addReadTimes).map((post)=> ({...post, body:undefined}));
+import { addReadTimes, isPublished } from "../../utils/read-time";
+
+const posts = (await getCollection("blog", isPublished))
+  .map(addReadTimes)
+  .map(({ id, data }) => ({ id, data }));
 ---
 
 <!doctype html>

@@ -17,7 +17,7 @@ const { title, description, image = "/blog-placeholder-1.jpg" } = Astro.props;
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/x-icon" href="/images/johnbakhmat.webp" />
+<link rel="icon" type="image/webp" href="/images/johnbakhmat-128x128.webp" />
 <meta name="generator" content={Astro.generator} />
 
 <link rel="sitemap" href="/sitemap-index.xml" />
@@ -27,14 +27,14 @@ const { title, description, image = "/blog-placeholder-1.jpg" } = Astro.props;
   rel="preload"
   href="/fonts/MartianMono-Regular.woff2"
   as="font"
-  type="font/woff"
+  type="font/woff2"
   crossorigin
 />
 <link
   rel="preload"
   href="/fonts/hack-regular-subset.woff2"
   as="font"
-  type="font/woff"
+  type="font/woff2"
   crossorigin
 />
 
@@ -48,96 +48,14 @@ const { title, description, image = "/blog-placeholder-1.jpg" } = Astro.props;
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={new URL(image, Astro.site)} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
+<meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
-
-<script defer>
-  (() => {
-    "use strict";
-
-    const history = window.history;
-    const location = window.location;
-    const document = window.document;
-
-    const shouldIgnore = () => {
-      try {
-        return (
-          /^localhost$|^127(\.[0-9]+){0,2}\.[0-9]+$|^\[::1?\]$/.test(
-            location.hostname,
-          ) ||
-          "file:" === location.protocol ||
-          window._phantom ||
-          window.__nightmare ||
-          window.navigator.webdriver ||
-          window.Cypress ||
-          window.localStorage.plausible_ignore === "true"
-        );
-      } catch (t) {}
-
-      return false;
-    };
-
-    function sendEvent(url, extra) {
-      if (shouldIgnore()) return;
-
-      const body = {
-        n: url,
-        u: location.href,
-        d: "johnbakhmat.dev",
-        r: document.referrer || null,
-        p: extra?.props ?? undefined,
-        m: extra?.meta ? JSON.stringify(extra.meta) : undefined,
-      };
-
-      fetch("/_internal/stats", {
-        method: "POST",
-        headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify(body),
-      }).catch(function (t) {
-        console.warn("Failed sending event", t);
-      });
-    }
-
-    window.plausible = sendEvent;
-
-    let lastPage = null;
-
-    function onPageChange() {
-      if (location.pathname === lastPage) return;
-
-      sendEvent("pageview");
-      lastPage = location.pathname;
-    }
-
-    if (history.pushState) {
-      const originalPushState = history.pushState;
-      history.pushState = function () {
-        originalPushState.apply(this, arguments);
-        onPageChange();
-      };
-      addEventListener("popstate", onPageChange);
-
-      if (document.visibilityState === "prerender") {
-        document.addEventListener("visibilitychange", () => {
-          if (lastPage !== null || document.visibilityState === "visible")
-            return;
-
-          onPageChange();
-        });
-        return;
-      }
-
-      onPageChange();
-    }
-  })();
-</script>
-
+<meta property="twitter:image" content={new URL(image, Astro.site)} />

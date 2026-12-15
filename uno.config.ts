@@ -1,13 +1,12 @@
 import {
     defineConfig,
-    presetUno,
+    presetWind3,
     transformerDirectives,
     transformerVariantGroup,
 } from "unocss";
-import { presetScrollbar } from "unocss-preset-scrollbar";
 
 export default defineConfig({
-    presets: [presetUno(), presetScrollbar()],
+    presets: [presetWind3()],
     transformers: [transformerDirectives(), transformerVariantGroup()],
     theme: {
         fontFamily: {

@@ -1,0 +1,26 @@
+---
+import Project from "./Project.vue";
+import { getProjects } from "../data/projects";
+
+const repos = await getProjects();
+const mailto =
+  "mailto:johnbakhmat@gmail.com?subject=Yo, your site project api broke";
+---
+
+<section
+  class="w-full grid grid-cols-1 gap-4 auto-cols-max sm:grid-cols-2 sm:gap-3 place-items-center"
+>
+  {
+    repos.length > 0 ? (
+      repos.map((repo) => <Project repo={repo} />)
+    ) : (
+      <div class="col-span-full row-span-full flex flex-col place-content-center text-center">
+        <p>
+          Oops, can't get project info! If you see this,
+          <a href={mailto}>contact me</a> ASAP!
+        </p>
+        <h1>&#x1F615;</h1>
+      </div>
+    )
+  }
+</section>

@@ -10,12 +10,11 @@ heading: "Tools"
 - [Astro](https://astro.build/)
 - Vue
 - Typescript
-- Tailwind CSS
 - Uno CSS
 - fuse.js
 - shiki
-- Headless UI
-- [Anna's](https://devminer.xyz/) k8s
+- Svelte
+- GitHub Pages
 - Code theme - [Vesper](https://github.com/raunofreiberg/vesper)
 
 ## Fonts

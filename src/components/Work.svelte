@@ -1,11 +1,15 @@
 <script lang="ts">
 	import moment from "moment";
 
-	export let start: string;
-	export let end: string | undefined;
-	export let logo: string;
-	export let title: string;
-	export let company: string;
+	interface Props {
+		start: string;
+		end?: string;
+		logo: string;
+		title: string;
+		company: string;
+	}
+
+	let { start, end, logo, title, company }: Props = $props();
 
 	const formatDate = (date: string): string => {
 		return moment(date).format("DD MMM YYYY");
